@@ -20,21 +20,26 @@ label{display:block;font-size:14px;color:#bed5cd}input,button{display:block;widt
 @media(prefers-reduced-motion:reduce){.orbit:before,.orbit:after{animation:none}button{transition:none}}
 </style>
 <style id="nightowlTheme">
-body{background:#070708}
-body:before{background:radial-gradient(ellipse at 50% 30%,#77101e40,transparent 65%),linear-gradient(#ff263009 1px,transparent 1px),linear-gradient(90deg,#ff263009 1px,transparent 1px);background-size:auto,60px 60px,60px 60px}
-.shell{display:flex;flex-direction:column;gap:0;max-width:600px;padding:0}
-.visual{width:min(700px,110vw);min-height:0;height:290px;position:relative;z-index:1;margin-bottom:-38px;pointer-events:none}
-.owlMascot{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 12px 24px #f0000020)}
-form{max-width:470px;padding:44px 36px 32px;background:linear-gradient(145deg,#19191cea,#0a0a0deF);border-color:#773139;border-radius:3px 25px 3px 25px;box-shadow:0 25px 100px #000,0 0 50px #ff001014}
+body{background:#030305;padding:36px;isolation:isolate}
+body:before{z-index:-2;background:radial-gradient(ellipse at 30% 40%,#670b1833,transparent 65%)}
+.shell{position:relative;display:flex;align-items:center;justify-content:flex-end;width:min(1180px,100%);max-width:none;min-height:calc(100svh - 72px);padding:0;gap:0}
+.visual{position:fixed;inset:0;z-index:-1;width:100%;height:100svh;min-height:0;margin:0;pointer-events:none;overflow:hidden}
+.owlMascot{position:absolute;left:-8%;top:0;width:85%;height:100%;object-fit:cover;object-position:50% 45%;mix-blend-mode:screen;filter:drop-shadow(0 0 30px #ed00151c);mask-image:linear-gradient(90deg,#000 45%,transparent 95%);-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 95%)}
+.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#030305 0%,transparent 25%,transparent 80%,#030305 100%)}
+form{position:relative;width:420px;max-width:100%;padding:40px;background:linear-gradient(145deg,#171117e8,#08090de8);border:1px solid #74303c;border-radius:3px 28px 3px 28px;box-shadow:0 30px 100px #000b,0 0 80px #e9001210;backdrop-filter:blur(18px)}
 form:before,form:after{background:#ff3347;box-shadow:0 0 18px #ff122f}
-.eyebrow{color:#df9ca5;justify-content:center;font-size:10px;letter-spacing:3px;margin-bottom:16px}.eyebrow i{background:#ff2945;box-shadow:0 0 12px #ff1235}
-h1{text-align:center;font-size:34px;margin-bottom:28px}h1 span{color:#b9a6a9;letter-spacing:6px}
-label{color:#d6c4c7}
-input{background:#08080b;border-color:#63343c;color:#fff2f4}
+.eyebrow{color:#df9ca5;font-size:10px;letter-spacing:2px;margin-bottom:22px}.eyebrow i{background:#ff2945;box-shadow:0 0 12px #ff1235}
+h1{text-align:left;font-size:38px;margin-bottom:32px}h1 span{color:#bdadb1;letter-spacing:6px}
+label{color:#dcc9cd}input{background:#08080bbd;border-color:#63343c;color:#fff2f4}
 input:focus{border-color:#ff4157;box-shadow:0 0 0 3px #ff263517}
 button{background:linear-gradient(110deg,#a40d23,#ed1735,#a40d23);border-color:#ff5369;color:#fff;border-radius:3px 14px 3px 14px;box-shadow:0 0 20px #e9002325}
 button:hover{background:#ec2240;box-shadow:0 0 30px #ff173548}
-@media(max-width:700px){body{padding:16px 20px 28px}.visual{height:220px;width:calc(100% + 36px);margin-bottom:-26px}.shell{max-width:420px}form{padding:34px 24px 26px}h1{font-size:29px}input{min-height:56px}}
+@media(max-width:700px){
+ body{padding:24px 20px}.shell{min-height:calc(100svh - 48px);align-items:flex-end;justify-content:center;padding-top:220px;max-width:420px}
+ .owlMascot{left:0;top:0;width:100%;height:66svh;object-fit:cover;object-position:50% 25%;mask-image:linear-gradient(#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(#000 40%,transparent 100%)}
+ .visual:after{background:linear-gradient(0deg,#030305 0%,transparent 65%)}
+ form{width:100%;padding:28px;background:linear-gradient(145deg,#171117d9,#08090df0)}h1{font-size:30px;margin-bottom:24px}.eyebrow{margin-bottom:18px}input{min-height:56px}
+}
 </style><main class="shell"><div class="visual" aria-hidden="true"><img class="owlMascot" src="nightowl.webp" alt=""></div><form><div class="eyebrow"><i></i>POLICE REGION 3</div><h1><span>DASHBOARD</span>ม้าถอนเงิน</h1><label>รหัสผ่านทีม<input type="password" required autocomplete="current-password" aria-label="รหัสผ่านทีม"></label><button>เข้าสู่แดชบอร์ด&nbsp; ↗</button><p role="status"></p></form></main>
 <script>
 document.querySelector('form').onsubmit=async event=>{
