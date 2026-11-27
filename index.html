@@ -1,0 +1,22 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เปิดแดชบอร์ดภาค 3</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101c27;color:#edf8fa;font:16px/1.6 system-ui}form{width:min(92vw,390px);padding:28px;background:#192d39;border:1px solid #426172;border-radius:16px}h1{font-size:24px;margin:0 0 20px}input,button{display:block;width:100%;padding:12px;border-radius:8px;font:inherit}input{margin:5px 0 15px;background:#10202b;color:white;border:1px solid #65818f}button{background:#a5e6d0;border:0;color:#102023;font-weight:700;cursor:pointer}p:empty{display:none}</style>
+<form><h1>เปิดแดชบอร์ดภาค 3</h1><label>รหัสผ่านทีม<input type="password" required autocomplete="current-password"></label><button>เปิดแดชบอร์ด</button><p role="status"></p></form>
+<script>
+document.querySelector('form').onsubmit=async event=>{
+ event.preventDefault();
+ const form=event.currentTarget, button=form.querySelector('button'),status=form.querySelector('p');
+ button.disabled=true;status.textContent='กำลังเปิดแดชบอร์ด…';
+ try{
+  const response=await fetch('dashboard.enc',{cache:'no-store'});
+  if(!response.ok)throw Error('load');
+  const data=new Uint8Array(await response.arrayBuffer());
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(form.querySelector('input').value),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:data.slice(0,16)},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},key,data.slice(28));
+  document.open();document.write(new TextDecoder().decode(html));document.close();
+ }catch(error){
+  status.textContent=error.name==='OperationError'?'รหัสผ่านไม่ถูกต้อง หรือไฟล์ข้อมูลเสียหาย':'โหลดข้อมูลไม่ได้ กรุณาลองอีกครั้ง';
+  button.disabled=false;
+ }
+};
+</script></html>
